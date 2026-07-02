@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CV Professionnel - Chaimae Mounib">
+    <title>Mon CV Professionnel - Chaimae Mounib</title>
+    
+    <!-- Polices Google : Outfit pour les titres (moderne) et Inter pour le texte (très lisible) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome pour des icônes professionnelles élégantes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================================================
+           CONCEPTION GRAPHIQUE - CV PROFESSIONNEL PREMIUM
+           ========================================================================= */
+
+        /* Définition des variables de base (Thème Purple par défaut pour remplacer le bleu) */
+        :root {
+            --purple-dark: #1e1b4b;
+            --purple-light: #f5f3ff;
+            --purple-accent: #8b5cf6;
+            --purple-accent-hover: #7c3aed;
+            --purple-text-dark: #1e1b4b;
+            --purple-text-muted: #4f46e5;
+            --purple-border: #ddd6fe;
+            --emerald-dark: #064e3b;
+            --emerald-light: #f4fbf7;
+            --emerald-accent: #10b981;
+            --emerald-text-dark: #111827;
+            --emerald-text-muted: #4b5563;
+            --emerald-border: #e5e7eb;
+            --charcoal-dark: #1f2937;
+            --charcoal-light: #fafafa;
+            --charcoal-accent: #4b5563;
+            --charcoal-text-dark: #000000;
+            --charcoal-text-muted: #374151;
+            --charcoal-border: #d1d5db;
+            --cv-width: 210mm;
+            --cv-height: 297mm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e2e8f0;
+            color: #334155;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 0;
+            min-height: 100vh;
+        }
+
+        .theme-bar {
+            position: sticky;
+            top: 1rem;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: var(--cv-width);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        .theme-bar-content {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .theme-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e293b;
+        }
+
+        .theme-btn {
+            border: 1px solid #cbd5e1;
+            background: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #475569;
+            transition: all 0.2s ease;
+        }
+
+        .theme-btn:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        .theme-btn.active {
+            background: #8b5cf6;
+            color: white;
+            border-color: #8b5cf6;
+        }
+
+        .print-trigger-btn {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 8px rgba(139, 92, 246, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .print-trigger-btn:hover {
+            background: #7c3aed;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+
+        .cv-page {
+            width: var(--cv-width);
+            height: var(--cv-height);
+            background-color: white;
+            box-shadow: 0 10px 40px rgba(15, 23, 42, 0.15);
+            display: grid;
+            grid-template-columns: 29% 71%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .sidebar {
+            padding: 2.2rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            height: 100%;
+        }
+
+        .profile-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-pic-wrapper {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sidebar-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .contact-list li {
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            word-break: break-all;
+        }
+
+        .icon-fixed {
+            width: 16px;
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+
+        .skills-group {
+            margin-bottom: 0.8rem;
+        }
+
+        .skills-group h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+            opacity: 0.9;
+        }
+
+        .skills-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .skills-list li {
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .skill-bar-bg {
+            display: none;
+        }
+
+        .skill-bar-fill {
+            display: none;
+        }
+
+        .skills-personal-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .skills-personal-list li {
+            font-size: 0.72rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: 500;
+        }
+
+        .theme-charcoal .skills-personal-list li {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--charcoal-dark);
+            border: 1px solid var(--charcoal-border);
+        }
+
+        .languages-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .languages-list li {
+            font-size: 0.8rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lang-name {
+            font-weight: 600;
+        }
+
+        .lang-level {
+            font-size: 0.72rem;
+            opacity: 0.8;
+        }
+
+        .main-content {
+            padding: 2.2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+            height: 100%;
+        }
+
+        .main-header {
+            border-bottom: 3px solid;
+            padding-bottom: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .candidate-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 0.2rem;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .candidate-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1.5px solid;
+            padding-bottom: 0.3rem;
+        }
+
+        .section-title i {
+            font-size: 1rem;
+        }
+
+        .profile-text {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 1.2rem;
+            border-left: 1.5px solid;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -4.5px;
+            top: 5px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: white;
+            border: 2px solid;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-role {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .timeline-date {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .timeline-company {
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-style: italic;
+            margin-bottom: 0.4rem;
+        }
+
+        .timeline-details {
+            list-style: square;
+            padding-left: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .timeline-details li {
+            font-size: 0.8rem;
+            line-height: 1.45;
+        }
+
+        .timeline-description {
+            font-size: 0.8rem;
+            line-height: 1.45;
+        }
+
+        .projects-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .project-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 0.6rem 0.8rem;
+            border-radius: 6px;
+        }
+
+        .project-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 0.15rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-techs {
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 0.05rem 0.4rem;
+            border-radius: 20px;
+        }
+
+        .project-desc {
+            font-size: 0.7rem;
+            line-height: 1.3;
+            color: #475569;
+        }
+
+        .project-details-list {
+            list-style: square;
+            padding-left: 1rem;
+            margin-top: 0.15rem;
+        }
+
+        .project-details-list li {
+            font-size: 0.65rem;
+            line-height: 1.2;
+            color: #475569;
+        }
+
+        .theme-purple {
+            color: var(--purple-text-dark);
+        }
+        .theme-purple .sidebar {
+            background-color: var(--purple-dark);
+            color: var(--purple-light);
+        }
+        .theme-purple .sidebar-title {
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        .theme-purple .skills-group h4 {
+            color: var(--purple-accent);
+        }
+        .theme-purple .lang-name {
+            color: #ffffff;
+        }
+        .theme-purple .main-header {
+            border-color: var(--purple-dark);
+        }
+        .theme-purple .candidate-name {
+            color: var(--purple-dark);
+        }
+        .theme-purple .candidate-title {
+            color: var(--purple-accent);
+        }
+        .theme-purple .section-title {
+            color: var(--purple-dark);
+            border-color: var(--purple-border);
+        }
+        .theme-purple .section-title i {
+            color: var(--purple-accent);
+        }
+        .theme-purple .timeline-item {
+            border-color: var(--purple-border);
+        }
+        .theme-purple .timeline-item::before {
+            border-color: var(--purple-accent);
+        }
+        .theme-purple .timeline-role {
+            color: var(--purple-text-dark);
+        }
+        .theme-purple .timeline-date {
+            color: var(--purple-accent);
+        }
+        .theme-purple .timeline-company {
+            color: var(--purple-text-muted);
+        }
+        .theme-purple .timeline-details li {
+            color: var(--purple-text-dark);
+        }
+        .theme-purple .project-item {
+            background: #faf9fe;
+            border-color: var(--purple-border);
+        }
+        .theme-purple .project-name {
+            color: var(--purple-dark);
+        }
+        .theme-purple .project-techs {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--purple-accent);
+        }
+        .theme-purple .project-desc {
+            color: var(--purple-text-muted);
+        }
+        .theme-purple .project-details-list li {
+            color: var(--purple-text-muted);
+        }
+
+        .theme-emerald {
+            color: var(--emerald-text-dark);
+        }
+        .theme-emerald .sidebar {
+            background-color: var(--emerald-dark);
+            color: var(--emerald-light);
+        }
+        .theme-emerald .sidebar-title {
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        .theme-emerald .skills-group h4 {
+            color: var(--emerald-accent);
+        }
+        .theme-emerald .lang-name {
+            color: #ffffff;
+        }
+        .theme-emerald .main-header {
+            border-color: var(--emerald-dark);
+        }
+        .theme-emerald .candidate-name {
+            color: var(--emerald-dark);
+        }
+        .theme-emerald .candidate-title {
+            color: var(--emerald-accent);
+        }
+        .theme-emerald .section-title {
+            color: var(--emerald-dark);
+            border-color: var(--emerald-border);
+        }
+        .theme-emerald .section-title i {
+            color: var(--emerald-accent);
+        }
+        .theme-emerald .timeline-item {
+            border-color: var(--emerald-border);
+        }
+        .theme-emerald .timeline-item::before {
+            border-color: var(--emerald-accent);
+        }
+        .theme-emerald .timeline-role {
+            color: var(--emerald-text-dark);
+        }
+        .theme-emerald .timeline-date {
+            color: var(--emerald-accent);
+        }
+        .theme-emerald .timeline-company {
+            color: var(--emerald-text-muted);
+        }
+        .theme-emerald .timeline-details li {
+            color: var(--emerald-text-dark);
+        }
+        .theme-emerald .project-item {
+            background: var(--emerald-light);
+            border-color: var(--emerald-border);
+        }
+        .theme-emerald .project-name {
+            color: var(--emerald-dark);
+        }
+        .theme-emerald .project-techs {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--emerald-accent);
+        }
+        .theme-emerald .project-desc {
+            color: var(--emerald-text-muted);
+        }
+        .theme-emerald .project-details-list li {
+            color: var(--emerald-text-muted);
+        }
+
+        .theme-charcoal {
+            color: var(--charcoal-text-dark);
+        }
+        .theme-charcoal .sidebar {
+            background-color: var(--charcoal-light);
+            color: var(--charcoal-text-muted);
+            border-right: 1px solid var(--charcoal-border);
+        }
+        .theme-charcoal .profile-pic-wrapper {
+            border-color: var(--charcoal-border);
+        }
+        .theme-charcoal .sidebar-title {
+            color: var(--charcoal-text-dark);
+            border-color: var(--charcoal-border);
+        }
+        .theme-charcoal .skills-group h4 {
+            color: var(--charcoal-text-dark);
+        }
+        .theme-charcoal .lang-name {
+            color: var(--charcoal-text-dark);
+        }
+        .theme-charcoal .main-header {
+            border-color: var(--charcoal-text-dark);
+        }
+        .theme-charcoal .candidate-name {
+            color: var(--charcoal-text-dark);
+        }
+        .theme-charcoal .candidate-title {
+            color: var(--charcoal-accent);
+        }
+        .theme-charcoal .section-title {
+            color: var(--charcoal-text-dark);
+            border-color: var(--charcoal-border);
+        }
+        .theme-charcoal .section-title i {
+            color: var(--charcoal-accent);
+        }
+        .theme-charcoal .timeline-item {
+            border-color: var(--charcoal-border);
+        }
+        .theme-charcoal .timeline-item::before {
+            border-color: var(--charcoal-text-dark);
+            background-color: var(--charcoal-text-dark);
+        }
+        .theme-charcoal .timeline-role {
+            color: var(--charcoal-text-dark);
+        }
+        .theme-charcoal .timeline-date {
+            color: var(--charcoal-text-dark);
+        }
+        .theme-charcoal .timeline-company {
+            color: var(--charcoal-text-muted);
+        }
+        .theme-charcoal .timeline-details li {
+            color: var(--charcoal-text-muted);
+        }
+        .theme-charcoal .project-item {
+            background: #fcfcfc;
+            border-color: var(--charcoal-border);
+        }
+        .theme-charcoal .project-name {
+            color: var(--charcoal-text-dark);
+        }
+        .theme-charcoal .project-techs {
+            background: #e5e7eb;
+            color: var(--charcoal-accent);
+        }
+        .theme-charcoal .project-desc {
+            color: var(--charcoal-text-muted);
+        }
+        .theme-charcoal .project-details-list li {
+            color: var(--charcoal-text-muted);
+        }
+
+        @media print {
+            body {
+                background-color: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                min-height: auto !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print, .theme-bar {
+                display: none !important;
+            }
+            .cv-page {
+                width: 210mm !important;
+                height: 297mm !important;
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                page-break-after: avoid;
+                page-break-inside: avoid;
+                grid-template-columns: 29% 71% !important;
+            }
+            .sidebar {
+                height: 297mm !important;
+                padding: 1.5rem 1rem !important;
+                gap: 1.2rem !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .main-content {
+                height: 297mm !important;
+                padding: 1.5rem 1.8rem !important;
+                gap: 1.2rem !important;
+            }
+            .timeline-item, .project-item, .sidebar-section, .content-section {
+                page-break-inside: avoid !important;
+            }
+            .timeline {
+                gap: 0.8rem !important;
+            }
+            .timeline-item {
+                border-left-width: 1.5px !important;
+                padding-left: 1rem !important;
+            }
+            .projects-list {
+                gap: 0.8rem !important;
+            }
+            .project-item {
+                padding: 0.5rem 0.6rem !important;
+            }
+            .section-title {
+                margin-bottom: 0.6rem !important;
+                padding-bottom: 0.2rem !important;
+            }
+            .candidate-name {
+                font-size: 2.2rem !important;
+            }
+            .candidate-title {
+                font-size: 1.1rem !important;
+            }
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="theme-bar no-print">
+        <div class="theme-bar-content">
+            <span class="theme-title"><i class="fas fa-palette"></i> Choisir un style :</span>
+            <button class="theme-btn active" onclick="setTheme('purple')">Executive Purple</button>
+            <button class="theme-btn" onclick="setTheme('emerald')">Creative Emerald</button>
+            <button class="theme-btn" onclick="setTheme('charcoal')">Minimalist Charcoal</button>
+        </div>
+        <button class="print-trigger-btn" onclick="window.print()"><i class="fas fa-print"></i> Imprimer / Enregistrer en PDF</button>
+    </div>
+
+    <div class="cv-page theme-purple" id="cv-root">
+        
+        <aside class="sidebar">
+            
+            <div class="profile-container">
+                <div class="profile-pic-wrapper">
+                    <img src="chaimaemounib.jpg" alt="Photo de profil de Chaimae Mounib" class="profile-pic">
+                </div>
+            </div>
+
+            <section class="sidebar-section">
+                <h3 class="sidebar-title">Contact</h3>
+                <ul class="contact-list">
+                    <li>
+                        <i class="fas fa-phone icon-fixed"></i>
+                        <span>+212 7 16 48 80 30</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope icon-fixed"></i>
+                        <span>chaimaeemounib@gmail.com</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-map-marker-alt icon-fixed"></i>
+                        <span> Benguerir,Maroc</span>
+                    </li>
+                    <li>
+                        <i class="fab fa-github icon-fixed"></i>
+                        <span>github.com/cmounib1038-chaimea</span>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="sidebar-section">
+                <h3 class="sidebar-title">Compétences</h3>
+                
+                <div class="skills-group">
+                    <h4>Techniques</h4>
+                    <ul class="skills-list">
+                        <li><span>Développement Web (HTML, CSS, JS, React)</span></li>
+                        <li><span>Programmation (C, C++, Algo, POO)</span></li>
+                        <li><span>Bases de données (MySQL)</span></li>
+                        <li><span>Outils (Git, GitHub, VS Code)</span></li>
+                    </ul>
+                </div>
+
+                <div class="skills-group" style="margin-top: 1rem;">
+                    <h4>Personnelles</h4>
+                    <ul class="skills-personal-list">
+                        <li>Résolution de problèmes</li>
+                        <li>Travail en équipe</li>
+                        <li>Communication</li>
+                        <li>Adaptabilité</li>
+                        <li>Autonomie</li>
+                        <li>Gestion du temps</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <h3 class="sidebar-title">Langues</h3>
+                <ul class="languages-list">
+                    <li>
+                        <span class="lang-name">Français</span>
+                        <span class="lang-level">Courant</span>
+                    </li>
+                    <li>
+                        <span class="lang-name">Arabe</span>
+                        <span class="lang-level">Maternelle</span>
+                    </li>
+                    <li>
+                        <span class="lang-name">Anglais</span>
+                        <span class="lang-level">Opérationnel</span>
+                    </li>
+                    <li>
+                        <span class="lang-name">Espagnol</span>
+                        <span class="lang-level">Compréhension passive</span>
+                    </li>
+                </ul>
+            </section>
+
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="main-header">
+                <h1 class="candidate-name">Chaimae Mounib</h1>
+                <h2 class="candidate-title">Étudiante en SINF</h2>
+            </header>
+
+            <section class="content-section">
+                <h3 class="section-title"><i class="fas fa-user-tie"></i> Profil Professionnel</h3>
+                <p class="profile-text">
+                    Passionnée par l'informatique et la création de sites web interactifs. Actuellement étudiante en SINF, je combine rigueur académique et projets pratiques en programmation et ingénierie web pour concevoir des applications web fluides et structurées. Dotée d'une forte capacité d'adaptation et animée par la résolution de problèmes techniques.
+                </p>
+            </section>
+
+            <section class="content-section">
+                <h3 class="section-title"><i class="fas fa-graduation-cap"></i> Formation</h3>
+                
+                <div class="timeline">
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <span class="timeline-date">2023 - 2027</span>
+                            <h4 class="timeline-role">Licence en (SINF) — En cours</h4>
+                        </div>
+                        <div class="timeline-company">Université Semlalia</div>
+                        <p class="timeline-description">Formation avancée en technologies de l'information, ingénierie logicielle et gestion de projets numériques.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <span class="timeline-date">2024 - 2026</span>
+                            <h4 class="timeline-role">DEUG en Mathématiques et Informatique (MI)</h4>
+                        </div>
+                        <div class="timeline-company">Université Semlalia</div>
+                        <p class="timeline-description">Solides bases théoriques en calcul mathématique, algèbre linéaire, algorithmique et programmation système.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <span class="timeline-date">2023</span>
+                            <h4 class="timeline-role">Baccalauréat Sciences Physiques</h4>
+                        </div>
+                        <div class="timeline-company">Lycée ECHAHID SALAH ESSERGHINI</div>
+                        <p class="timeline-description">Spécialisation dans les matières scientifiques (Mathématiques, Physique-Chimie et Sciences).</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-header">
+                            <span class="timeline-date">2017 - 2018</span>
+                            <h4 class="timeline-role">Formation aux fondamentaux de l'informatique</h4>
+                        </div>
+                        <div class="timeline-company">Centre de Formation Certifié</div>
+                        <p class="timeline-description">Première initiation pratique aux structures de données, initiation aux réseaux et logique informatique.</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h3 class="section-title"><i class="fas fa-project-diagram"></i> Expériences & Projets Récents</h3>
+                
+                <div class="projects-list">
+                    
+                    <div class="project-item">
+                        <div class="project-name">
+                            <span>Site Web de Cinéma</span>
+                            <span class="project-techs">HTML, CSS, JS</span>
+                        </div>
+                        <p class="project-desc">Site statique de présentation de films et gestion d'horaires.</p>
+                        <ul class="project-details-list">
+                            <li>Interface responsive avec HTML5 & CSS3</li>
+                            <li>Scripts JS pour navigation fluide</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div class="project-name">
+                            <span>Projet 2D en C++</span>
+                            <span class="project-techs">C++, POO</span>
+                        </div>
+                        <p class="project-desc">Application graphique interactive 2D avec gestion d'entités.</p>
+                        <ul class="project-details-list">
+                            <li>Algorithmes et structuration orientée objet</li>
+                            <li>Optimisation du rendu et résolution de bugs</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+        
+    </div>
+
+    <script>
+        function setTheme(themeName) {
+            const cvRoot = document.getElementById('cv-root');
+            cvRoot.classList.remove('theme-purple', 'theme-emerald', 'theme-charcoal');
+            cvRoot.classList.add('theme-' + themeName);
+            
+            const buttons = document.querySelectorAll('.theme-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('onclick').includes(themeName)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

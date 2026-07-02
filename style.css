@@ -1,0 +1,766 @@
+/* =========================================================================
+   CONCEPTION GRAPHIQUE - CV PROFESSIONNEL PREMIUM
+   ========================================================================= */
+
+/* Définition des variables de base (Thème Navy par défaut) */
+:root {
+    /* Palette Navy (Fonds et textes principaux) */
+    --navy-dark: #1e293b;     /* Slate 800 (Foncé) */
+    --navy-light: #f8fafc;    /* Slate 50 (Très clair) */
+    --navy-accent: #3b82f6;   /* Bleu d'accentuation */
+    --navy-text-dark: #0f172a;/* Titres principaux */
+    --navy-text-muted: #475569;/* Textes secondaires */
+    --navy-border: #e2e8f0;    /* Séparateurs */
+
+    /* Palette Emerald */
+    --emerald-dark: #064e3b;   /* Vert forêt foncé */
+    --emerald-light: #f4fbf7;  /* Vert très doux */
+    --emerald-accent: #10b981; /* Émeraude vif */
+    --emerald-text-dark: #111827;
+    --emerald-text-muted: #4b5563;
+    --emerald-border: #e5e7eb;
+
+    /* Palette Charcoal */
+    --charcoal-dark: #1f2937;  /* Anthracite foncé */
+    --charcoal-light: #fafafa; /* Blanc cassé soft */
+    --charcoal-accent: #4b5563;/* Gris moyen */
+    --charcoal-text-dark: #000000;
+    --charcoal-text-muted: #374151;
+    --charcoal-border: #d1d5db;
+
+    /* Dimensions A4 */
+    --cv-width: 210mm;
+    --cv-height: 297mm;
+}
+
+/* --- Initialisation générale --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #e2e8f0;
+    color: #334155;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 0;
+    min-height: 100vh;
+}
+
+/* --- Barre d'outils et de Thème (Écran uniquement) --- */
+.theme-bar {
+    position: sticky;
+    top: 1rem;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: var(--cv-width);
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+.theme-bar-content {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.theme-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #1e293b;
+}
+
+.theme-btn {
+    border: 1px solid #cbd5e1;
+    background: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #475569;
+    transition: all 0.2s ease;
+}
+
+.theme-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.theme-btn.active {
+    background: #1e293b;
+    color: white;
+    border-color: #1e293b;
+}
+
+.print-trigger-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+    transition: all 0.2s ease;
+}
+
+.print-trigger-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+/* --- STRUCTURE PRINCIPALE DU CV (A4) --- */
+.cv-page {
+    width: var(--cv-width);
+    height: var(--cv-height);
+    background-color: white;
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.15);
+    display: grid;
+    grid-template-columns: 29% 71%;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- COLONNE GAUCHE (SIDEBAR) --- */
+.sidebar {
+    padding: 2.2rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    height: 100%;
+}
+
+/* Photo */
+.profile-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+}
+
+.profile-pic-wrapper {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.profile-pic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Titres Sidebar */
+.sidebar-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Liste de contacts */
+.contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.contact-list li {
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    word-break: break-all;
+}
+
+.icon-fixed {
+    width: 16px;
+    text-align: center;
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+/* Groupes de compétences */
+.skills-group {
+    margin-bottom: 0.8rem;
+}
+
+.skills-group h4 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    opacity: 0.9;
+}
+
+.skills-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.skills-list li {
+    font-size: 0.8rem;
+    position: relative;
+    padding-left: 0.8rem;
+}
+
+.skills-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    opacity: 0.7;
+}
+
+.skills-personal-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.skills-personal-list li {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    font-weight: 500;
+}
+
+/* Liste de langues */
+.languages-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.languages-list li {
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.lang-name {
+    font-weight: 600;
+}
+
+.lang-level {
+    font-size: 0.72rem;
+    opacity: 0.8;
+}
+
+/* --- COLONNE DROITE (MAIN CONTENT) --- */
+.main-content {
+    padding: 2.2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    height: 100%;
+    overflow-y: auto;
+}
+
+/* En-tête principal */
+.main-header {
+    border-bottom: 3px solid;
+    padding-bottom: 1rem;
+    margin-bottom: 0.2rem;
+}
+
+.candidate-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+}
+
+.candidate-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Titres de section principaux */
+.section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1.5px solid;
+    padding-bottom: 0.3rem;
+}
+
+.section-title i {
+    font-size: 1rem;
+}
+
+/* Profil / Accroche */
+.profile-text {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+/* Timeline (Expériences & Formations) */
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 1.2rem;
+    border-left: 1.5px solid;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -4.5px;
+    top: 5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: white;
+    border: 2px solid;
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.2rem;
+}
+
+.timeline-role {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.timeline-date {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.timeline-company {
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-style: italic;
+    margin-bottom: 0.4rem;
+}
+
+.timeline-details {
+    list-style: square;
+    padding-left: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.timeline-details li {
+    font-size: 0.8rem;
+    line-height: 1.45;
+}
+
+.timeline-description {
+    font-size: 0.8rem;
+    line-height: 1.45;
+}
+
+/* Liste des projets */
+.projects-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.project-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 0.8rem;
+    border-radius: 6px;
+}
+
+.project-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.project-techs {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.1rem 0.5rem;
+    border-radius: 20px;
+}
+
+.project-desc {
+    font-size: 0.76rem;
+    line-height: 1.4;
+    color: #475569;
+    margin-bottom: 0.3rem;
+}
+
+/* Certifications */
+.certifications-container {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.certification-item {
+    font-size: 0.76rem;
+    background: #faf9fe;
+    border: 1px solid var(--navy-border);
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* =========================================================================
+   THÉMATISATION DYNAMIQUE (NAVY, EMERALD, CHARCOAL)
+   ========================================================================= */
+
+/* --- THÈME 1 : NAVY (Exécutif) --- */
+.theme-navy {
+    color: var(--navy-text-dark);
+}
+.theme-navy .sidebar {
+    background-color: var(--navy-dark);
+    color: var(--navy-light);
+}
+.theme-navy .sidebar-title {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+.theme-navy .skills-group h4 {
+    color: var(--navy-accent);
+}
+.theme-navy .lang-name {
+    color: #ffffff;
+}
+.theme-navy .main-header {
+    border-color: var(--navy-dark);
+}
+.theme-navy .candidate-name {
+    color: var(--navy-dark);
+}
+.theme-navy .candidate-title {
+    color: var(--navy-accent);
+}
+.theme-navy .section-title {
+    color: var(--navy-dark);
+    border-color: var(--navy-border);
+}
+.theme-navy .section-title i {
+    color: var(--navy-accent);
+}
+.theme-navy .timeline-item {
+    border-color: var(--navy-border);
+}
+.theme-navy .timeline-item::before {
+    border-color: var(--navy-accent);
+}
+.theme-navy .timeline-role {
+    color: var(--navy-text-dark);
+}
+.theme-navy .timeline-date {
+    color: var(--navy-accent);
+}
+.theme-navy .timeline-company {
+    color: var(--navy-text-muted);
+}
+.theme-navy .timeline-details li {
+    color: var(--navy-text-dark);
+}
+.theme-navy .project-item {
+    background: #f8fafc;
+    border-color: var(--navy-border);
+}
+.theme-navy .project-name {
+    color: var(--navy-dark);
+}
+.theme-navy .project-techs {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--navy-accent);
+}
+.theme-navy .project-desc {
+    color: var(--navy-text-muted);
+}
+.theme-navy .certification-item {
+    border-color: var(--navy-border);
+}
+.theme-navy .certification-item i {
+    color: var(--navy-accent);
+}
+.theme-navy .skills-personal-list li {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+/* --- THÈME 2 : EMERALD (Créatif) --- */
+.theme-emerald {
+    color: var(--emerald-text-dark);
+}
+.theme-emerald .sidebar {
+    background-color: var(--emerald-dark);
+    color: var(--emerald-light);
+}
+.theme-emerald .sidebar-title {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+.theme-emerald .skills-group h4 {
+    color: var(--emerald-accent);
+}
+.theme-emerald .lang-name {
+    color: #ffffff;
+}
+.theme-emerald .main-header {
+    border-color: var(--emerald-dark);
+}
+.theme-emerald .candidate-name {
+    color: var(--emerald-dark);
+}
+.theme-emerald .candidate-title {
+    color: var(--emerald-accent);
+}
+.theme-emerald .section-title {
+    color: var(--emerald-dark);
+    border-color: var(--emerald-border);
+}
+.theme-emerald .section-title i {
+    color: var(--emerald-accent);
+}
+.theme-emerald .timeline-item {
+    border-color: var(--emerald-border);
+}
+.theme-emerald .timeline-item::before {
+    border-color: var(--emerald-accent);
+}
+.theme-emerald .timeline-role {
+    color: var(--emerald-text-dark);
+}
+.theme-emerald .timeline-date {
+    color: var(--emerald-accent);
+}
+.theme-emerald .timeline-company {
+    color: var(--emerald-text-muted);
+}
+.theme-emerald .timeline-details li {
+    color: var(--emerald-text-dark);
+}
+.theme-emerald .project-item {
+    background: var(--emerald-light);
+    border-color: var(--emerald-border);
+}
+.theme-emerald .project-name {
+    color: var(--emerald-dark);
+}
+.theme-emerald .project-techs {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--emerald-accent);
+}
+.theme-emerald .project-desc {
+    color: var(--emerald-text-muted);
+}
+.theme-emerald .certification-item {
+    border-color: var(--emerald-border);
+}
+.theme-emerald .certification-item i {
+    color: var(--emerald-accent);
+}
+.theme-emerald .skills-personal-list li {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+/* --- THÈME 3 : CHARCOAL (Minimaliste) --- */
+.theme-charcoal {
+    color: var(--charcoal-text-dark);
+}
+.theme-charcoal .sidebar {
+    background-color: var(--charcoal-light);
+    color: var(--charcoal-text-muted);
+    border-right: 1px solid var(--charcoal-border);
+}
+.theme-charcoal .profile-pic-wrapper {
+    border-color: var(--charcoal-border);
+}
+.theme-charcoal .sidebar-title {
+    color: var(--charcoal-text-dark);
+    border-color: var(--charcoal-border);
+}
+.theme-charcoal .skills-group h4 {
+    color: var(--charcoal-text-dark);
+}
+.theme-charcoal .lang-name {
+    color: var(--charcoal-text-dark);
+}
+.theme-charcoal .main-header {
+    border-color: var(--charcoal-text-dark);
+}
+.theme-charcoal .candidate-name {
+    color: var(--charcoal-text-dark);
+}
+.theme-charcoal .candidate-title {
+    color: var(--charcoal-accent);
+}
+.theme-charcoal .section-title {
+    color: var(--charcoal-text-dark);
+    border-color: var(--charcoal-border);
+}
+.theme-charcoal .section-title i {
+    color: var(--charcoal-accent);
+}
+.theme-charcoal .timeline-item {
+    border-color: var(--charcoal-border);
+}
+.theme-charcoal .timeline-item::before {
+    border-color: var(--charcoal-text-dark);
+    background-color: var(--charcoal-text-dark);
+}
+.theme-charcoal .timeline-role {
+    color: var(--charcoal-text-dark);
+}
+.theme-charcoal .timeline-date {
+    color: var(--charcoal-text-dark);
+}
+.theme-charcoal .timeline-company {
+    color: var(--charcoal-text-muted);
+}
+.theme-charcoal .timeline-details li {
+    color: var(--charcoal-text-muted);
+}
+.theme-charcoal .project-item {
+    background: #fcfcfc;
+    border-color: var(--charcoal-border);
+}
+.theme-charcoal .project-name {
+    color: var(--charcoal-text-dark);
+}
+.theme-charcoal .project-techs {
+    background: #e5e7eb;
+    color: var(--charcoal-accent);
+}
+.theme-charcoal .project-desc {
+    color: var(--charcoal-text-muted);
+}
+.theme-charcoal .certification-item {
+    border-color: var(--charcoal-border);
+}
+.theme-charcoal .certification-item i {
+    color: var(--charcoal-accent);
+}
+.theme-charcoal .skills-personal-list li {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--charcoal-dark);
+    border: 1px solid var(--charcoal-border);
+}
+
+
+/* =========================================================================
+   RÈGLES D'IMPRESSION COMPORTEMENTALES (Ctrl+P / PDF)
+   ========================================================================= */
+
+@media print {
+    /* Styles généraux d'impression */
+    body {
+        background-color: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Masquer la barre de sélection de thèmes et les boutons */
+    .no-print, .theme-bar {
+        display: none !important;
+    }
+
+    /* Ajuster la page de CV au format A4 exact */
+    .cv-page {
+        width: 210mm !important;
+        height: 297mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-after: avoid;
+        page-break-inside: avoid;
+    }
+
+    /* Assurer que les éléments se positionnent correctement */
+    .sidebar {
+        height: 297mm !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .main-content {
+        height: 297mm !important;
+        overflow-y: visible !important;
+    }
+
+    /* Empêcher les coupures de sections */
+    .timeline-item, .project-item, .sidebar-section, .content-section {
+        page-break-inside: avoid !important;
+    }
+}
+
+/* Page margin setup for printing */
+@page {
+    size: A4;
+    margin: 0;
+}
